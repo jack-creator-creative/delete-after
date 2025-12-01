@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Hangman - Happy Birthday</title>
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      margin-top: 40px;
+    }
+    #word {
+      font-size: 32px;
+      letter-spacing: 10px;
+    }
+    #letters button {
+      margin: 4px;
+      padding: 10px 14px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎉 Hangman 🎉</h1>
+<p>Hint: It’s related to today.</p>
+
+<h2 id="word"></h2>
+<p>Tries left: <span id="tries">10</span></p>
+
+<div id="letters"></div>
+
+<h2 id="status"></h2>
+
+<script>
+  const answer = "HAPPY BIRTHDAY";
+  let display = [];
+  let tries = 10;
+
+  for (let i = 0; i < answer.length; i++) {
+    display.push(answer[i] === " " ? " " : "_");
+  }
+
+  document.getElementById("word").innerText = display.join("");
+
+  // Create letter buttons
+  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const container = document.getElementById("letters");
+
+  for (const letter of alphabet) {
+    const btn = document.createElement("button");
+    btn.innerText = letter;
+    btn.onclick = () => guess(letter, btn);
+    container.appendChild(btn);
+  }
+
+  function guess(letter, btn) {
+    btn.disabled = true;
+
+    let correct = false;
+    for (let i = 0; i < answer.length; i++) {
+      if (answer[i] === letter) {
+        display[i] = letter;
+        correct = true;
+      }
+    }
+
+    if (!correct) {
+      tries--;
+      document.getElementById("tries").innerText = tries;
+    }
+
+    document.getElementById("word").innerText = display.join("");
+
+    if (display.join("") === answer) {
+      document.getElementById("status").innerText = "YOU WIN 🎉🎉";
+      disableAll();
+    }
+
+    if (tries <= 0) {
+      document.getElementById("status").innerText = "GAME OVER! The answer was HAPPY BIRTHDAY";
+      disableAll();
+    }
+  }
+
+  function disableAll() {
+    const buttons = document.querySelectorAll("#letters button");
+    buttons.forEach(b => b.disabled = true);
+  }
+</script>
+
+</body>
+</html>
